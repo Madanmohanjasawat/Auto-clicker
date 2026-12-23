@@ -13,10 +13,17 @@ with sync_playwright() as p:
         print("Using GitHub IP:", ip_check)
 
         page.goto(URL, timeout=30000)
-        page.click(BUTTON_SELECTOR)
+        print("Page title:", page.title())
+        print("Page URL:", page.url)
+
+        page.get_by_text(BUTTON_TEXT, exact=True).first.click(timeout=15000)
         print("Clicked successfully!")
     except Exception as e:
         print("Failed:", e)
+        try:
+            print("Visible text preview:", page.inner_text("body")[:500])
+        except Exception:
+            pass
         raise
     finally:
         context.close()
