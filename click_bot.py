@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 
-URL = "https://example.com"          # Replace with your target website
-BUTTON_SELECTOR = "#submit-button"   # Paste your copied CSS selector here
+URL = "https://asiafilm.org/4/51404702e52bc1050240ba2309fcab16"          # Replace with your target website
+BUTTON_SELECTOR = "#cdk-overlay-0 > xm-modal > div > div.modal.z-10.fixed.focus\:outline-none.modal-open > xm-cookie-modal-main > div > xm-modal-body > section > div > p"   # Paste your copied CSS selector here
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
